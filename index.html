@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seam Radio</title>
+<meta name="claude:search" content="Website for an online cricket radio station. Scroll or drag a 3D sand-coloured contour map as a cricket ball rolls along a stitched leather route between four grounds, with live scores and detours to famous grounds. Listen to ball-by-ball commentary, watch illustrated replays, browse fixtures. Retro road-trip look; sample matches. Also: sports radio landing page.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#live">Skip to live commentary</a>
+<div id="loader" aria-hidden="true"><svg viewBox="0 0 400 260"><g fill="none" stroke="#a65531" stroke-width="1.500"><path d="M173.0 130C171.2 113.8 191.0 107.5 207.2 112.9S234.2 121.0 228.8 134.5 209.0 148 194.6 146.2 174.8 144.4 173.0 130Z"/><path d="M149.0 130C145.6 99.4 183.0 87.5 213.6 97.7S264.6 113.0 254.4 138.5 217.0 164 189.8 160.6 152.4 157.2 149.0 130Z"/><path d="M125.0 130C120.0 85.0 175.0 67.5 220.0 82.5S295.0 105.0 280.0 142.5 225.0 180 185.0 175.0 130.0 170.0 125.0 130Z"/><path d="M101.0 130C94.39999999999999 70.6 167.0 47.5 226.4 67.30000000000001S325.4 97.0 305.6 146.5 233.0 196 180.2 189.4 107.60000000000001 182.8 101.0 130Z"/><path d="M77.0 130C68.79999999999998 56.2 159.0 27.5 232.8 52.10000000000001S355.79999999999995 89.0 331.20000000000005 150.5 241.0 212 175.4 203.8 85.2 195.60000000000002 77.0 130Z"/><path d="M53.0 130C43.19999999999999 41.8 151.0 7.5 239.2 36.900000000000006S386.2 81.0 356.8 154.5 249.0 228 170.6 218.2 62.80000000000001 208.4 53.0 130Z"/></g><path class="road" pathLength="1" d="M52 92C120 130 130 205 190 190S250 80 290 100 330 170 366 188" fill="none" stroke="#a3161f" stroke-width="10" stroke-linecap="round"/><path class="road" pathLength="1" d="M52 92C120 130 130 205 190 190S250 80 290 100 330 170 366 188" fill="none" stroke="#fff" stroke-width="1.500"/></svg></div>
+
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#a3161f"/><path d="M11 2.500q7 13.500 0 27M21 2.500q-7 13.500 0 27" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2.500 2"/></svg>Seam Radio</a>
+  <nav aria-label="Main"><a href="#live">Live</a><a href="#videos">Videos</a><a href="#fixtures">Fixtures</a><a href="#shows">Shows</a></nav>
+</header>
+
+<main id="top">
+<section id="journey" aria-label="Live matches around the world">
+  <div class="pin" id="mapwrap"><div id="stage" aria-hidden="true">
+    <canvas id="map"></canvas>
+    <div id="pins"></div>
+  </div></div>
+  <div class="pin above"><div id="bar"><p>Drag the map to look around</p><ol id="route" aria-label="Stops on the route"></ol></div></div>
+  <div class="stop intro">
+    <h1>Follow the cricket around the world</h1>
+    <p>Ball-by-ball radio from every ground in play. Scroll along the seam, and take a detour when a ground has a story.</p>
+    <p class="acts"><button class="go" data-listen="">Listen live</button><a class="alt" href="#videos">Watch replays</a></p>
+  </div>
+  <div id="stops"></div>
+</section>
+
+<section id="live" class="band">
+  <div class="wrap">
+    <div class="top"><h2>Live commentary</h2><div id="tabs" role="group" aria-label="Choose a match"></div></div>
+    <div class="desk">
+      <div class="board">
+        <p id="b-teams"></p>
+        <p id="b-score"></p>
+        <p id="b-status"></p>
+        <div id="b-bat"></div>
+        <h3>This over</h3>
+        <div id="b-over" class="over"></div>
+        <button class="go" id="b-listen"></button>
+        <p id="b-voices"></p>
+      </div>
+      <figure><svg id="wheel" viewBox="0 0 300 330" role="img" aria-label="Where recent scoring shots went"></svg><figcaption>Recent scoring shots. Solid lines reached the boundary.</figcaption></figure>
+      <div class="feed"><ol id="feed" tabindex="0" aria-label="Ball by ball"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section id="videos" class="band">
+  <div class="wrap">
+    <div class="top"><h2>Replays and videos</h2><div id="kinds" role="group" aria-label="Filter videos"></div></div>
+    <div id="vids"></div>
+  </div>
+</section>
+
+<section id="fixtures" class="band">
+  <div class="wrap">
+    <div class="top"><h2>Next on air</h2><p>Times shown in your time zone, <span id="tz"></span></p></div>
+    <ul id="fix"></ul>
+  </div>
+</section>
+
+<section id="shows" class="band">
+  <div class="wrap">
+    <h2>Between the overs</h2>
+    <div id="showlist"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p class="big">Seam Radio</p>
+  <nav aria-label="Footer"><a href="#live">Live</a><a href="#videos">Videos</a><a href="#fixtures">Fixtures</a><a href="#shows">Shows</a><a href="#top">Back to the start</a></nav>
+  <p>Matches, players, presenters and fixtures here are invented samples, but the detour stories are real. Scores are simulated and the commentary uses your browser’s own voice.</p>
+</div></footer>
+
+<div id="player" role="region" aria-label="Radio player">
+  <button id="p-play" aria-label="Play"></button>
+  <div class="now"><b id="p-name"></b><span id="p-line"></span></div>
+  <canvas id="meter" width="120" height="36" aria-hidden="true"></canvas>
+  <label class="chk"><input type="checkbox" id="p-voice" checked>Spoken commentary</label>
+  <label class="vol">Volume<input type="range" id="p-vol" min="0" max="1" step=".05" value=".7"></label>
+</div>
+
+<dialog id="story" aria-labelledby="d-title"><p id="d-place"></p><h2 id="d-title"></h2><p id="d-text"></p><button id="d-close">Back to the map</button></dialog>
+
+<dialog id="screen" aria-labelledby="s-title">
+  <div class="bar"><h2 id="s-title"></h2><button id="s-close">Close</button></div>
+  <canvas id="s-canvas" width="1280" height="720" role="img"></canvas>
+  <video id="s-video" controls hidden></video>
+  <div class="ctl"><button id="s-play">Pause</button><input type="range" id="s-seek" min="0" max="1" step=".005" value="0" aria-label="Seek"></div>
+  <p id="s-cap"></p>
+</dialog>
+
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-geo.min.js"></script>
+<script src="vendor/land.js"></script>
+<script src="vendor/d3-contour.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="map.js"></script>
+<script src="radio.js"></script>
+<script src="replay.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
